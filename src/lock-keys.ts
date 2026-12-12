@@ -15,10 +15,10 @@ import type { AgentFormat } from './convert/types.ts';
  * fixed `name` ("agents"), so — unlike a multi-file format, where re-adding a
  * named rule from a new source is a deliberate replace — TWO sources sharing a
  * single-file format's name are two entries to keep side by side, not one to
- * overwrite (see docs/architecture or the #8 issue this fixes). For those
- * formats only, the grouping unit inside a name bucket is `(format, source)`
- * instead of `format` alone, and the on-disk suffix becomes `name@format@source`
- * when more than one source shares that format.
+ * overwrite (see issue #8). For those formats only, the grouping unit inside a
+ * name bucket is `(format, source)` instead of `format` alone, and the on-disk
+ * suffix becomes `name@format@source` when more than one source shares that
+ * format.
  *
  * Readers never parse keys back — they use `entry.name` / `entry.targetFormat` /
  * `entry.source`. Keys exist only to keep the record unique. The `@` separator
